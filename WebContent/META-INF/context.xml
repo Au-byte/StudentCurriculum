@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The deployment script renders this template only in the deployed application. -->
+<Context reloadable="false">
+  <Manager pathname="" />
+  <CookieProcessor sameSiteCookies="lax"/>
+  <Resource name="jdbc/SCS" type="javax.sql.DataSource" auth="Container"
+    driverClassName="com.mysql.cj.jdbc.Driver" username="__USER__" password="${SCS_JDBC_PASSWORD}"
+    url="jdbc:mysql://127.0.0.1:__PORT__/__DATABASE__?characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai&amp;sslMode=PREFERRED&amp;connectTimeout=5000&amp;socketTimeout=30000"
+    maxTotal="32" maxIdle="8" maxWaitMillis="10000" testOnBorrow="true"
+    validationQuery="SELECT 1" validationQueryTimeout="3" defaultAutoCommit="true"/>
+</Context>

@@ -1,0 +1,10 @@
+SET NAMES utf8mb4;
+CREATE INDEX ix_term_list ON 开课情况(开课学年,开课学期,状态,课程编号);
+CREATE INDEX ix_teach_term ON 开课情况(任课教师编号,开课学年,开课学期,状态);
+CREATE INDEX ix_stu_course ON 选课情况(学号,课程编号,成绩);
+CREATE INDEX ix_roster ON 选课情况(开课编号,成绩,学号);
+CREATE INDEX ix_resit_marks ON 补考重修记录(开课编号,学号,有效,登记成绩);
+CREATE INDEX ix_student_rewards ON 奖惩记录(学号,有效,记录日期);
+CREATE INDEX ix_course_plan ON 课程(开课学年,开课学期,学院编号,在用);
+ALTER TABLE 课程 ALTER COLUMN 开课学年 DROP DEFAULT, ALTER COLUMN 开课学期 DROP DEFAULT;
+INSERT INTO 迁移记录(版本) VALUES(4);

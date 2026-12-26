@@ -1,0 +1,7 @@
+{
+  "instance": "course",
+  "webPort": 18088,
+  "mysqlPort": 13306,
+  "shutdownPort": 18005,
+  "openBrowser": true
+}
